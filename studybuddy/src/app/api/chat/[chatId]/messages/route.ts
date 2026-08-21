@@ -1,29 +1,38 @@
 // app/api/chat/[chatId]/messages/route.ts
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db"; // Sesuaikan path dengan lokasi file db Anda
+import { db } from "@/lib/db";
 
 export async function GET(
   req: Request,
-  context: { params: { chatId: string } }
+  context: { params: Promise<{ chatId: string }> }
 ) {
   try {
-    const chatId = parseInt((await context).params.chatId);
+    const { chatId } = await context.params;
+    const chatIdNum = parseInt(chatId);
 
-    if (isNaN(chatId)) {
+    if (isNaN(chatIdNum)) {
       return NextResponse.json(
         { error: "Chat ID tidak valid" },
         { status: 400 }
       );
     }
 
-    // Ambil semua pesan dari chat tertentu
-    const [messages] = await db.execute(
+    // Ambil semua pesan dari chat tertentu dengan Postgres query ($1)
+    const result = await db.query(
       `SELECT id, role, content, created_at 
        FROM message 
-       WHERE chat_id = ? 
+       WHERE chat_id = $1 
        ORDER BY created_at ASC`,
-      [chatId]
-    ) as any;
+      [chatIdNum]
+    );
+
+    // Ubah id ke number agar sesuai frontend
+    const messages = result.rows.map((msg: any) => ({
+      id: parseInt(msg.id),
+      role: msg.role,
+      content: msg.content,
+      created_at: msg.created_at,
+    }));
 
     return NextResponse.json({ messages });
   } catch (error) {

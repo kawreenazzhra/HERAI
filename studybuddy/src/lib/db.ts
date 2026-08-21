@@ -1,13 +1,10 @@
-import mysql from 'mysql2/promise';
+import { Pool } from 'pg';
 
-const db = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'chatai',
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
+const db = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL && !process.env.DATABASE_URL.includes('localhost') && !process.env.DATABASE_URL.includes('127.0.0.1')
+    ? { rejectUnauthorized: false }
+    : false
 });
 
 export { db };

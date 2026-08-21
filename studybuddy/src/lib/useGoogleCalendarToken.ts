@@ -31,11 +31,18 @@ export function useGoogleCalendarToken() {
         return;
       }
 
+      const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+      if (!clientId) {
+        console.warn("Google Client ID (NEXT_PUBLIC_GOOGLE_CLIENT_ID) belum dikonfigurasi. Integrasi kalender akan dinonaktifkan.");
+        setIsLoading(false);
+        return;
+      }
+
       console.log("Initializing Google OAuth token client");
       setIsLoading(false);
 
       tokenClientRef.current = window.google.accounts.oauth2.initTokenClient({
-        client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!,
+        client_id: clientId,
         scope: "https://www.googleapis.com/auth/calendar.events",
         prompt: "", // Changed from "consent" to "" to avoid repeated consent prompts
         callback: (res: any) => {

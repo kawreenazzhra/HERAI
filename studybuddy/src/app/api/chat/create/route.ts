@@ -1,18 +1,31 @@
 // app/api/chat/create/route.ts
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db"; // Sesuaikan path dengan lokasi file db Anda
+import { db } from "@/lib/db";
+import { cookies } from "next/headers";
 
 export async function POST(req: Request) {
   try {
     const { title } = await req.json();
 
-    // Buat chat baru
-    const [result] = await db.execute(
-      'INSERT INTO chat (title) VALUES (?)',
-      [title || 'Chat Baru']
-    ) as any;
+    const cookieStore = await cookies();
+    const userIdCookie = cookieStore.get("session_userId");
 
-    const chatId = result.insertId;
+    if (!userIdCookie || !userIdCookie.value) {
+      return NextResponse.json(
+        { error: "Akses ditolak. Silakan login terlebih dahulu." },
+        { status: 401 }
+      );
+    }
+
+    const userId = parseInt(userIdCookie.value);
+
+    // Buat chat baru yang terhubung ke user_id
+    const result = await db.query(
+      'INSERT INTO chat (title, user_id) VALUES ($1, $2) RETURNING id',
+      [title || 'Chat Baru', userId]
+    );
+
+    const chatId = parseInt(result.rows[0].id);
 
     return NextResponse.json({ 
       chatId,

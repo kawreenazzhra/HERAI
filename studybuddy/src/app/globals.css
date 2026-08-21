@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -118,6 +119,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif !important;
   }
 }
 
@@ -159,3 +161,107 @@
   .markdown-content strong { @apply font-bold; }
   .markdown-content em { @apply italic; }
 }
+
+/* Accessibility - High Contrast Mode */
+.high-contrast {
+  --background: #000000 !important;
+  --foreground: #ffffff !important;
+  --card: #121212 !important;
+  --card-foreground: #ffffff !important;
+  --popover: #000000 !important;
+  --popover-foreground: #ffffff !important;
+  --primary: #eab308 !important; /* Bright Amber/Yellow */
+  --primary-foreground: #000000 !important;
+  --secondary: #1e1b4b !important;
+  --secondary-foreground: #ffffff !important;
+  --muted: #1e293b !important;
+  --muted-foreground: #fef08a !important;
+  --accent: #eab308 !important;
+  --accent-foreground: #000000 !important;
+  --border: #eab308 !important;
+  --input: #1e293b !important;
+  --ring: #eab308 !important;
+}
+
+.high-contrast * {
+  border-color: #eab308 !important;
+}
+
+.high-contrast button, 
+.high-contrast a, 
+.high-contrast select, 
+.high-contrast input,
+.high-contrast textarea {
+  outline: 2px solid #eab308 !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast button:hover, 
+.high-contrast a:hover {
+  background-color: #eab308 !important;
+  color: #000000 !important;
+}
+
+/* Sound Wave Animation */
+.sound-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.sound-wave span {
+  display: block;
+  width: 3px;
+  background-color: #3b82f6;
+  border-radius: 2px;
+  animation: wave-anim 1.2s ease-in-out infinite;
+}
+
+.sound-wave span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.sound-wave span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.sound-wave span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.sound-wave span:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+@keyframes wave-anim {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+
+/* 3D Card Flip Animation */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.animate-pulse-slow {
+  animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+

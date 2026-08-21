@@ -1,6 +1,6 @@
 // app/api/chat/message/route.ts
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db"; // Sesuaikan path dengan lokasi file db Anda
+import { db } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
@@ -21,14 +21,16 @@ export async function POST(req: Request) {
       );
     }
 
-    // Simpan pesan ke database
-    const [result] = await db.execute(
-      'INSERT INTO message (chat_id, role, content) VALUES (?, ?, ?)',
+    // Simpan pesan ke database menggunakan Postgres query (RETURNING id)
+    const result = await db.query(
+      'INSERT INTO message (chat_id, role, content) VALUES ($1, $2, $3) RETURNING id',
       [chatId, role, content]
-    ) as any;
+    );
+
+    const messageId = parseInt(result.rows[0].id);
 
     return NextResponse.json({ 
-      messageId: result.insertId,
+      messageId,
       message: "Pesan berhasil disimpan" 
     });
   } catch (error) {
