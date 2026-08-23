@@ -1,6 +1,21 @@
 // app/api/chat/gemini-quiz/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { GoogleAuth } from "google-auth-library";
+
+async function getVertexAccessToken(): Promise<string> {
+  const auth = new GoogleAuth({
+    credentials: {
+      client_email: process.env.GCP_CLIENT_EMAIL,
+      private_key: process.env.GCP_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+    },
+    scopes: ["https://www.googleapis.com/auth/cloud-platform"],
+  });
+  const client = await auth.getClient();
+  const tokenResponse = await client.getAccessToken();
+  if (!tokenResponse.token) throw new Error("Failed to get Vertex AI access token");
+  return tokenResponse.token;
+}
 
 export const maxDuration = 30;
 
@@ -8,7 +23,9 @@ export async function POST(req: Request) {
   try {
     const { action, educationLevel, topic, question, userAnswer, materialId } = await req.json();
     const apiKey = process.env.GEMINI_API_KEY;
-    const model = process.env.GEMINI_MODEL || "gemini-3.6-flash";
+    const apiKeyTunedModel = process.env.GEMINI_TUNED_MODEL_API_KEY;
+    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    const tunedModel = process.env.GEMINI_TUNED_MODEL || model;
 
     if (!apiKey) {
       return NextResponse.json(
@@ -87,11 +104,26 @@ Harap lakukan evaluasi yang toleran terhadap kesalahan pengucapan/ejaan kecil (S
   "feedback": "Penjelasan evaluasi dalam Bahasa Indonesia yang sangat bersahabat, memotivasi, dan menjelaskan konsep benarnya sesuai kapasitas anak tingkat ${educationLevel}."
 }`;
 
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-        {
+      const isVertexModel = tunedModel.startsWith("projects/");
+      const isTunedModel = tunedModel.startsWith("tunedModels/");
+
+      let evaluateUrl: string;
+      let evaluateHeaders: Record<string, string> = { "Content-Type": "application/json" };
+
+      if (isVertexModel) {
+        const location = process.env.GCP_LOCATION || "us-central1";
+        evaluateUrl = `https://${location}-aiplatform.googleapis.com/v1/${tunedModel}:generateContent`;
+        const accessToken = await getVertexAccessToken();
+        evaluateHeaders["Authorization"] = `Bearer ${accessToken}`;
+      } else if (isTunedModel) {
+        evaluateUrl = `https://generativelanguage.googleapis.com/v1beta/${tunedModel}:generateContent?key=${apiKeyTunedModel || apiKey}`;
+      } else {
+        evaluateUrl = `https://generativelanguage.googleapis.com/v1beta/models/${tunedModel}:generateContent?key=${apiKeyTunedModel || apiKey}`;
+      }
+
+      const response = await fetch(evaluateUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: evaluateHeaders,
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: {
@@ -101,7 +133,11 @@ Harap lakukan evaluasi yang toleran terhadap kesalahan pengucapan/ejaan kecil (S
         }
       );
 
-      const data = await response.json();
+      const responseText = await response.text();
+      console.log("Gemini evaluate raw response:", response.status, responseText.slice(0, 500));
+      if (!responseText || !response.ok) throw new Error(`Vertex AI error. Status: ${response.status}. Body: ${responseText.slice(0, 200)}`);
+      const data = JSON.parse(responseText);
+      console.log("Parsed data structure:", JSON.stringify(data).slice(0, 500));
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
       
       try {
@@ -120,7 +156,7 @@ Harap lakukan evaluasi yang toleran terhadap kesalahan pengucapan/ejaan kecil (S
 
     return NextResponse.json({ error: "Action tidak dikenal" }, { status: 400 });
   } catch (error) {
-    console.error("Error in Gemini Quiz API:", error);
+    console.error("Error in Gemini Quiz API:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
     return NextResponse.json(
       { error: "Terjadi kesalahan server saat memproses kuis." },
       { status: 500 }

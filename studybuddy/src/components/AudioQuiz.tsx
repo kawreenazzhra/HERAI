@@ -21,6 +21,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
   const [selectedMaterialId, setSelectedMaterialId] = useState<string>("");
 
   const recognitionRef = useRef<any>(null);
+  const questionRef = useRef("");
 
   // Load daftar materi untuk dropdown kuis
   const loadMaterials = async () => {
@@ -143,6 +144,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
       const data = await res.json();
       if (res.ok && data.question) {
         setQuestion(data.question);
+        questionRef.current = data.question;
         setQuizState("question");
         setTimeout(() => speakText(data.question), 600);
       } else {
@@ -151,6 +153,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
     } catch (err) {
       console.error(err);
       setQuestion("Sebutkan lambang sila pertama Pancasila?");
+      questionRef.current = "Sebutkan lambang sila pertama Pancasila?";
       setQuizState("question");
       setTimeout(() => speakText("Sebutkan lambang sila pertama Pancasila?"), 600);
     }
@@ -182,7 +185,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
         body: JSON.stringify({
           action: "evaluate",
           educationLevel,
-          question,
+          question: questionRef.current,
           userAnswer: answerText,
           materialId: selectedMaterialId ? parseInt(selectedMaterialId) : null
         }),
