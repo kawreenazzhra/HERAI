@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.50",
+    "@ai-sdk/react": "^4.0.80",
+    "ai": "^7.0.77",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zustand": "^5.0.15"
+  }
+}
