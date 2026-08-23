@@ -169,7 +169,7 @@ Guidelines:
       const isTunedModel = tunedModel.startsWith("tunedModels/");
 
       let evaluateUrl: string;
-      let evaluateHeaders: Record<string, string> = { "Content-Type": "application/json" };
+      const evaluateHeaders: Record<string, string> = { "Content-Type": "application/json" };
 
       if (isVertexModel) {
         const location = process.env.GCP_LOCATION || "us-central1";
