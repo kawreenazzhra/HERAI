@@ -1,0 +1,239 @@
+input,output
+"Apa itu Power Rule dalam kalkulus turunan dan bagaimana contohnya?","**Power Rule (Aturan Pangkat) Kalkulus:**
+
+Jika Anda memiliki fungsi berbentuk $f(x) = x^n$, maka turunannya adalah:
+$$f'(x) = n \cdot x^{n-1}$$
+
+*Contoh Soal:*
+Tentukan turunan dari $f(x) = x^5$.
+1. Identifikasi nilai pangkat ($n = 5$).
+2. Kalikan pangkat ke depan dan kurangi pangkat semula dengan 1:
+   $$f'(x) = 5 \cdot x^{5-1} = 5x^4$$
+
+*Tutoring Notes (English):*
+The power rule is the quickest way to find the derivative of any variable raised to a power. Just bring the exponent to the front as a multiplier, then subtract 1 from the original exponent.
+
+*Evaluasi:* Apakah Anda paham langkah ini?"
+"Jelaskan perbedaan antara mitosis dan meiosis dalam kurikulum Cambridge IGCSE Biology.","**Perbedaan Mitosis dan Meiosis (Cambridge Biology):**
+
+1. **Mitosis:**
+   * **Tujuan:** Pertumbuhan dan perbaikan sel tubuh (growth & tissue repair).
+   * **Hasil:** 2 sel anak yang identik secara genetik (diploid, 2n).
+   * **Jumlah pembelahan:** 1 kali.
+
+2. **Meiosis:**
+   * **Tujuan:** Pembentukan sel kelamin / gamet (sperm & egg cells).
+   * **Hasil:** 4 sel anak yang memiliki variasi genetik (haploid, n).
+   * **Jumlah pembelahan:** 2 kali.
+
+*Key Concept (English):*
+Mitosis maintains the chromosome number (diploid to diploid) for growth, while meiosis halves the chromosome number (diploid to haploid) to produce gametes for sexual reproduction.
+
+*Evaluasi:* Siap untuk mencoba kuis singkat mitosis/meiosis?"
+"Bagaimana cara cepat menyelesaikan soal SAT Math tentang sistem persamaan linear?","**Tips Menyelesaikan Sistem Persamaan Linear (SAT Math):**
+
+Seringkali di soal SAT, Anda tidak perlu mencari nilai $x$ dan $y$ secara terpisah. Perhatikan apa yang ditanyakan!
+
+*Contoh Soal:*
+Jika $2x + 3y = 12$ dan $x + 2y = 7$, tentukan nilai dari $3x + 5y$.
+
+*Cara Cepat:*
+1. Jangan gunakan eliminasi rumit untuk mencari $x$ atau $y$ dahulu.
+2. Jumlahkan kedua persamaan secara langsung:
+   $$(2x + 3y) + (x + 2y) = 12 + 7$$
+   $$3x + 5y = 19$$
+3. Hasilnya langsung didapat: **19**.
+
+*SAT Strategy (English):*
+Always look at the expression asked (e.g., $3x + 5y$). Often, adding or subtracting the given equations directly yields the target expression without solving for individual variables.
+
+*Evaluasi:* Paham dengan trik eliminasi langsung ini?"
+"Bagaimana aturan Subject-Verb Agreement untuk kata 'neither' dan 'either' di SAT Writing?","**Aturan Subject-Verb Agreement (Either / Neither) - SAT Writing:**
+
+1. **Bila berdiri sendiri tanpa 'or' / 'nor':**
+   Kata *either* dan *neither* selalu dianggap **singular** (tunggal) dan membutuhkan kata kerja singular.
+   * *Contoh Benar:* Neither of the students **is** ready. (Bukan *are*)
+
+2. **Bila dipasangkan dengan 'or' / 'nor':**
+   Kata kerja mengikuti subjek yang terletak **paling dekat** dengan kata kerja tersebut (Rule of Proximity).
+   * *Contoh 1:* Either the teacher or the **students** **are** going to clean. (Kata kerja mengikuti 'students' yang plural).
+   * *Contoh 2:* Either the students or the **teacher** **is** going to clean. (Kata kerja mengikuti 'teacher' yang singular).
+
+*SAT Grammar Rule (English):*
+When singular subjects are connected by 'or' or 'nor', use a singular verb. If one subject is singular and one is plural, the verb agrees with the subject closest to it.
+
+*Evaluasi:* Mau coba contoh soal latihan untuk topik ini?"
+"Apa itu Stoikiometri dan bagaimana cara menghitung mol dalam IB Chemistry?","**Konsep Dasar Stoikiometri & Mol (IB Chemistry):**
+
+Mol ($n$) adalah satuan jumlah zat dalam kimia. Rumus dasarnya adalah:
+$$n = \frac{\text{Massa (gram)}}{\text{Massa Molar (g/mol)}}$$
+
+*Contoh Soal:*
+Hitung jumlah mol dari 10 gram Kalsium Karbonat ($CaCO_3$, $M_r = 100\text{ g/mol}$).
+
+*Langkah Penyelesaian:*
+1. Diketahui Massa = $10\text{ g}$, $M_r = 100\text{ g/mol}$.
+2. Masukkan ke rumus:
+   $$n = \frac{10}{100} = 0.1\text{ mol}$$
+
+*Stoichiometry Tip (English):*
+Always convert the given mass to moles first! Moles are the 'universal currency' in chemical reactions that allow you to use stoichiometric ratios from balanced equations.
+
+*Evaluasi:* Apakah Anda ingin menghitung reaksi pembakaran selanjutnya?"
+"Jelaskan hukum Newton ke-2 dalam IB Physics.","**Hukum Newton II (Newton's Second Law) - IB Physics:**
+
+Hukum II Newton menyatakan bahwa gaya total yang bekerja pada suatu benda sebanding dengan laju perubahan momentumnya, atau secara umum ditulis:
+$$F = m \cdot a$$
+
+Dimana:
+* $F$ = Gaya total (Net Force) dalam Newton (N).
+* $m$ = Massa benda dalam kilogram (kg).
+* $a$ = Percepatan benda dalam $m/s^2$.
+
+*Key Concept (English):*
+An unbalanced force causes an object to accelerate. The acceleration is directly proportional to the net force and inversely proportional to the mass ($a = F/m$).
+
+*Evaluasi:* Apakah Anda ingin berlatih menghitung gaya gesek pada bidang miring?"
+"Bagaimana rumus persamaan lingkaran di koordinat kartesius untuk SAT Math?","**Rumus Persamaan Lingkaran (SAT Math):**
+
+Bentuk standar persamaan lingkaran dengan pusat $(h, k)$ dan jari-jari $r$ adalah:
+$$(x - h)^2 + (y - k)^2 = r^2$$
+
+*Contoh Soal:*
+Tentukan pusat dan jari-jari dari persamaan: $(x - 3)^2 + (y + 2)^2 = 16$.
+
+1. Cari koordinat pusat $(h, k)$:
+   * $x - h = x - 3 \implies h = 3$
+   * $y - k = y + 2 \implies k = -2$
+   * Jadi, pusat lingkaran berada di $(3, -2)$.
+2. Cari jari-jari $r$:
+   * $r^2 = 16 \implies r = 4$.
+
+*SAT Tip (English):*
+Watch out for the signs! The standard formula has minuses: $(x-h)$ and $(y-k)$. Therefore, a plus sign inside the parentheses means the coordinate is negative (e.g., $y+2 \implies k = -2$).
+
+*Evaluasi:* Siap untuk mencoba soal lingkaran yang perlu melengkapkan kuadrat?"
+"Apa itu pembatasan nilai domain dalam fungsi matematika di kurikulum IB?","**Domain Fungsi (IB Math Analysis):**
+
+Domain adalah semua nilai input $x$ yang memungkinkan fungsi tersebut menghasilkan nilai riil yang valid (tidak terdefinisi atau imajiner).
+
+*Dua Aturan Utama Domain:*
+1. **Penyebut tidak boleh nol:**
+   Untuk fungsi $f(x) = \frac{1}{x - 2}$, domainnya adalah $x \neq 2$.
+2. **Nilai di dalam akar pangkat dua harus non-negatif:**
+   Untuk fungsi $g(x) = \sqrt{x - 3}$, domainnya adalah $x \ge 3$.
+
+*Math Vocabulary (English):*
+The domain is the set of all possible input values (independent variable $x$) for which the function is defined. The range is the set of all output values (dependent variable $y$).
+
+*Evaluasi:* Apakah Anda ingin mencari range dari fungsi di atas?"
+"Bagaimana cara mengidentifikasi Main Idea dalam teks bacaan SAT Reading?","**Strategi Menemukan Main Idea (SAT Reading):**
+
+*Main Idea* (Gagasan Utama) dari sebuah teks jarang berupa satu kalimat di awal saja. Ikuti strategi berikut:
+
+1. **Baca Kalimat Pembuka & Penutup paragraf:** Kalimat ini seringkali memuat tesis atau rangkuman argumen penulis.
+2. **Cari Transition Words:** Perhatikan kata-kata seperti *however*, *furthermore*, atau *consequently* yang menandakan arah utama argumen.
+3. **Pilih Jawaban yang Komprehensif:** Pilihan jawaban yang benar tidak boleh terlalu spesifik (hanya membahas satu paragraf pembantu) dan tidak boleh terlalu luas.
+
+*SAT Reading Strategy (English):*
+The correct 'Main Idea' option must encompass the entire passage. Avoid options that focus on a single detail or sub-argument, even if those statements are factually true in the text.
+
+*Evaluasi:* Apakah Anda memiliki contoh paragraf yang ingin kita analisis bersama?"
+"Jelaskan konsep fotosintesis reaksi terang dan reaksi gelap (Cambridge A-Level Biology).","**Dua Tahap Fotosintesis (Cambridge A-Level Biology):**
+
+Fotosintesis terjadi dalam kloroplas melalui dua tahapan utama:
+
+1. **Reaksi Terang (Light-Dependent Reactions):**
+   * **Lokasi:** Membran Tilakoid.
+   * **Proses:** Cahaya diserap oleh klorofil untuk memecah air (fotolisis) menghasilkan oksigen, ATP, dan NADPH.
+
+2. **Reaksi Gelap (Light-Independent Reactions / Siklus Calvin):**
+   * **Lokasi:** Stroma.
+   * **Proses:** Memanfaatkan ATP dan NADPH dari reaksi terang untuk memfiksasi Karbon Dioksida ($CO_2$) menjadi glukosa.
+
+*Key Biology Concept (English):*
+Light-dependent reactions convert solar energy into chemical energy (ATP/NADPH), which is then used by light-independent reactions to synthesize sugars from inorganic carbon.
+
+*Evaluasi:* Paham tentang pembagian lokasi reaksi ini?"
+"Bagaimana cara membedakan penggunaan semicolon (;) dan colon (:) di SAT Writing?","**Aturan Tanda Baca Semicolon vs Colon (SAT Writing):**
+
+1. **Semicolon (;):**
+   Digunakan untuk menghubungkan dua klausa independen (kalimat lengkap yang bisa berdiri sendiri) yang berkaitan erat tanpa kata hubung (*conjunction*).
+   * *Rumus:* [Independent Clause] ; [Independent Clause]
+   * *Contoh:* The school was closed; it was Sunday.
+
+2. **Colon (:):**
+   Digunakan setelah klausa independen untuk memperkenalkan daftar, penjelasan, kutipan, atau penekanan.
+   * *Rumus:* [Independent Clause] : [Explanation/List]
+   * *Contoh:* I bought three items: books, pens, and paper.
+
+*Punctuation Rule (English):*
+A semicolon connects two complete sentences. A colon must be preceded by a complete sentence, but the part after the colon can be a list, a single word, or another clause.
+
+*Evaluasi:* Mau berlatih dengan contoh soal pilihan ganda tanda baca SAT?"
+"Apa perbedaan asam kuat dan asam lemah dalam stoikiometri larutan IB Chemistry?","**Perbedaan Asam Kuat vs Asam Lemah (IB Chemistry):**
+
+1. **Asam Kuat:**
+   Mengalami ionisasi secara sempurna ($100\%$) di dalam air. Reaksi berlangsung satu arah.
+   * *Contoh:* $HCl_{(aq)} \rightarrow H^+_{(aq)} + Cl^-_{(aq)}$
+
+2. **Asam Lemah:**
+   Mengalami ionisasi sebagian ($<5\%$) di dalam air. Reaksi berlangsung bolak-balik (kesetimbangan).
+   * *Contoh:* $CH_3COOH_{(aq)} \rightleftharpoons CH_3COO^-_{(aq)} + H^+_{(aq)}$
+
+*Chemistry Note (English):*
+Strong acids fully dissociate in aqueous solutions, resulting in a high concentration of $H^+$ ions and a lower pH. Weak acids only partially dissociate, establishing a dynamic equilibrium.
+
+*Evaluasi:* Apakah Anda ingin mempelajari cara menghitung pH asam kuat?"
+"Bagaimana rumus trigonometri dasar yang sering muncul di SAT Math?","**Rumus Trigonometri Penting (SAT Math):**
+
+1. **Identitas Trigonometri Utama:**
+   $$\sin^2(\theta) + \cos^2(\theta) = 1$$
+
+2. **Aturan Sudut Komplemen:**
+   $$\sin(x) = \cos(90^\circ - x)$$
+   $$\cos(x) = \sin(90^\circ - x)$$
+
+*Contoh Soal:*
+Jika $\sin(a) = 0.6$, tentukan nilai dari $\cos(90^\circ - a)$.
+*Penyelesaian:*
+Berdasarkan aturan komplemen, $\cos(90^\circ - a) = \sin(a) = 0.6$.
+
+*SAT Math Hack (English):*
+The SAT loves testing the complementary angle relationship: the sine of an acute angle is equal to the cosine of its complement ($90^\circ$ minus the angle).
+
+*Evaluasi:* Paham hubungan sudut komplemen ini?"
+"Jelaskan perbedaan struktur sel hewan dan tumbuhan (Cambridge IGCSE Biology).","**Perbedaan Sel Hewan dan Sel Tumbuhan (IGCSE Biology):**
+
+1. **Sel Tumbuhan memiliki:**
+   * Dinding Sel (Cell Wall) dari selulosa untuk menyokong struktur.
+   * Kloroplas (Chloroplast) untuk fotosintesis.
+   * Vakuola besar permanen (Large permanent vacuole).
+
+2. **Sel Hewan:**
+   * Tidak memiliki dinding sel (hanya membran sel, fleksibel).
+   * Tidak memiliki kloroplas.
+   * Vakuola berukuran kecil dan bersifat sementara.
+
+*Cell Biology Tip (English):*
+Plant cells have fixed, rigid rectangular shapes due to the cell wall, whereas animal cells are irregular and flexible. Both share organelles like the nucleus, cell membrane, and mitochondria.
+
+*Evaluasi:* Siap menguji pemahaman organel sel ini dengan latihan soal?"
+"Apa itu aturan Rantai (Chain Rule) dalam turunan kalkulus IB Math?","**Chain Rule (Aturan Rantai) Turunan - IB Math:**
+
+Digunakan untuk mencari turunan dari fungsi komposisi $f(g(x))$. Rumusnya adalah:
+$$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$$
+Atau:
+$$[f(g(x))]' = f'(g(x)) \cdot g'(x)$$
+
+*Contoh Soal:*
+Tentukan turunan dari $y = (3x + 1)^4$.
+1. Misalkan fungsi dalam: $u = 3x + 1 \implies \frac{du}{dx} = 3$.
+2. Fungsi luar menjadi: $y = u^4 \implies \frac{dy}{du} = 4u^3$.
+3. Kalikan keduanya:
+   $$\frac{dy}{dx} = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$$
+
+*Calculus Strategy (English):*
+To apply the chain rule, differentiate the 'outer' function first (keeping the inner function unchanged), and then multiply by the derivative of the 'inner' function.
+
+*Evaluasi:* Mau mencoba soal latihan aturan rantai yang lain?"

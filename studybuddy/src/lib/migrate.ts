@@ -57,6 +57,21 @@ async function runMigration() {
     `);
     console.log("Kolom user_id di tabel material berhasil diverifikasi.");
 
+    // 5. Buat tabel user_material_progress
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS user_material_progress (
+        id BIGSERIAL PRIMARY KEY,
+        user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,
+        material_id BIGINT REFERENCES material(id) ON DELETE CASCADE,
+        progress INTEGER DEFAULT 0,
+        score INTEGER DEFAULT 0,
+        feedback TEXT,
+        last_studied TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(user_id, material_id)
+      );
+    `);
+    console.log("Tabel user_material_progress berhasil diverifikasi.");
+
     console.log("Database migration completed successfully!");
   } catch (err) {
     console.error("Migration failed:", err);

@@ -33,7 +33,7 @@ interface ChatState {
   createNewChat: (title?: string) => Promise<number | null>;
   loadMessages: (chatId: number) => Promise<void>;
   loadChats: () => Promise<void>;
-  sendMessage: (message: string, chatId: number, materialId?: number | null) => Promise<void>;
+  sendMessage: (message: string, chatId: number, materialId?: number | null, lang?: string) => Promise<void>;
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -111,7 +111,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
-  sendMessage: async (message: string, chatId: number, materialId?: number | null) => {
+  sendMessage: async (message: string, chatId: number, materialId?: number | null, lang?: string) => {
     // Tambahkan pesan user ke UI secara optimistic
     get().addMessage('user', message);
     
@@ -119,7 +119,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       const res = await fetch('/api/chat/gemini', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, chatId, materialId }),
+        body: JSON.stringify({ message, chatId, materialId, lang: lang || 'id' }),
       });
 
       const data = await res.json();

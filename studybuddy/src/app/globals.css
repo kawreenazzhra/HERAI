@@ -249,7 +249,11 @@
   perspective: 1000px;
 }
 
-.transform-style-3d {
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d, .preserve-3d {
   transform-style: preserve-3d;
 }
 
@@ -265,3 +269,62 @@
   animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* =========================================
+   KaTeX Math Rendering - Chat Bubble Styles
+   ========================================= */
+
+/* Inline math: tidak meluap dari bubble */
+.markdown-content .katex {
+  font-size: 1em;
+  white-space: normal;
+  overflow-x: auto;
+}
+
+/* Display/block math: rata tengah dan ada jarak atas/bawah */
+.markdown-content .katex-display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+  margin: 8px 0;
+  text-align: center;
+}
+
+/* Pastikan scrollbar horizontal kecil kalau rumus panjang */
+.markdown-content .katex-display::-webkit-scrollbar {
+  height: 3px;
+}
+.markdown-content .katex-display::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markdown-content .katex-display::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Tabel dalam markdown tetap rapi di dalam bubble */
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8em;
+  margin: 8px 0;
+}
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #e2e8f0;
+  padding: 4px 8px;
+  text-align: left;
+}
+.markdown-content th {
+  background-color: #f1f5f9;
+  font-weight: 700;
+}
+
+/* Dark mode table */
+.dark .markdown-content th {
+  background-color: #1e293b;
+}
+.dark .markdown-content th,
+.dark .markdown-content td {
+  border-color: #334155;
+}

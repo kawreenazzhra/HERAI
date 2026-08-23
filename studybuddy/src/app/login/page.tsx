@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Sparkles, KeyRound, Accessibility } from "lucide-react";
+import { Sparkles, KeyRound, Settings } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -206,11 +206,11 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Footer / Accessibility Help Link */}
+        {/* Footer / Onboarding Preferences Help Link */}
         <div className="flex justify-center items-center gap-1.5 text-sm text-[#434655] dark:text-slate-500 py-2">
-          <Accessibility className="w-4 h-4 text-[#434655] dark:text-slate-500" />
+          <Settings className="w-4 h-4 text-[#434655] dark:text-slate-500" />
           <Link href="/setup" className="font-bold hover:underline">
-            Pengaturan Aksesibilitas Onboarding
+            Pengaturan Gaya Belajar & Tutor
           </Link>
         </div>
       </div>

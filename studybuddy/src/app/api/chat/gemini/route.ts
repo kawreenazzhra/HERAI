@@ -6,7 +6,8 @@ export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
-    const { message, chatId, materialId } = await req.json();
+    const { message, chatId, materialId, lang } = await req.json();
+    const isEnglish = lang === 'en';
 
     if (!chatId) {
       return NextResponse.json({ error: "chatId diperlukan" }, { status: 400 });
@@ -19,11 +20,11 @@ export async function POST(req: Request) {
     );
 
     // 2. Deteksi Tingkat Pendidikan dari prefix pesan
-    const eduMatch = message.match(/\[Halo, aku di tingkat: (SD|SMP|SMA|Kuliah)\]/);
-    const educationLevel = eduMatch ? eduMatch[1] : "SD";
+    const eduMatch = message.match(/\[Halo, aku di tingkat: (IGCSE|A-Levels|IB Diploma|SAT Prep)\]/);
+    const educationLevel = eduMatch ? eduMatch[1] : "IGCSE";
 
     // Bersihkan pesan dari prefix untuk pencarian RAG
-    const cleanUserMessage = message.replace(/\[Halo, aku di tingkat: (SD|SMP|SMA|Kuliah)\]\n?/, '');
+    const cleanUserMessage = message.replace(/\[Halo, aku di tingkat: (IGCSE|A-Levels|IB Diploma|SAT Prep)\]\n?/, '');
 
     // 3. Muat materi pilihan khusus (STRICT CONTEXT) atau jalankan RAG Ringan
     let selectedMaterialContext = "";
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
         if (selectedMaterialRes.rows.length > 0) {
           const mat = selectedMaterialRes.rows[0];
           selectedMaterialTitle = mat.title;
-          selectedMaterialContext = `\n--- DOKUMEN ACUAN BELAJAR (STRICT RAG) ---\nJudul: ${mat.title}\nKonten Materi:\n${mat.content}\n-------------------------------------------\n`;
+          selectedMaterialContext = `\n--- STUDY MATERIAL REFERENCE (STRICT RAG) ---\nTitle: ${mat.title}\nMaterial Content:\n${mat.content}\n-------------------------------------------\n`;
         }
       } catch (dbErr) {
         console.error("Failed to fetch selected material:", dbErr);
@@ -61,47 +62,56 @@ export async function POST(req: Request) {
     }
 
     // 4. Susun System Prompt berdasarkan Tingkat Pendidikan & RAG
-    let systemPrompt = `Kamu adalah StudyBot, tutor AI interaktif dan inklusif yang mendukung program pendidikan berkualitas (SDG #4) dan pengurangan ketimpangan (SDG #10).
-Tingkat pendidikan pengguna saat ini: ${educationLevel}. Anda wajib menyesuaikan cara menjawab Anda sesuai panduan tingkat pendidikan tersebut.
+    let systemPrompt = `You are StudyBot, an interactive AI tutor helping students prepare for international examinations (Cambridge IGCSE/A-Levels, IB Diploma, and SAT Prep).
+Current student target level: ${educationLevel}. 
+System Language Preference: ${isEnglish ? "ENGLISH" : "INDONESIAN"}.
 
-PANDUAN TINGKAT PENDIDIKAN:`;
+CRITICAL LANGUAGE RULE: 
+You MUST respond entirely in ${isEnglish ? "English" : "Indonesian"}, because the user's system interface is currently set to this language. Even if the user asks a question in ${isEnglish ? "Indonesian" : "English"}, you must translate your explanation and reply back in ${isEnglish ? "English" : "Indonesian"}.
+${!isEnglish ? "You may keep specific academic terms in English, but the explanation and sentences must be in Indonesian." : ""}
 
-    if (educationLevel === "SD") {
+EDUCATION LEVEL SPECIFIC INSTRUCTIONS:`;
+
+    if (educationLevel === "IGCSE") {
       systemPrompt += `
-- Gunakan bahasa Indonesia yang sangat ramah, sederhana, penuh semangat, dan mudah dipahami anak-anak SD (usia 7-12 tahun).
-- Berikan analogi sederhana dari kehidupan sehari-hari (contoh: "seperti buah jeruk", "seperti roda sepeda").
-- Hindari istilah teknis atau rumus matematika rumit, kecuali dijelaskan dengan cara yang sangat mendasar.
-- Sering-sering gunakan emoji yang relevan untuk menarik minat mereka belajar!`;
-    } else if (educationLevel === "SMP") {
+- Target: High school students (approx. 14-16 years old) taking Cambridge IGCSE / O-Levels.
+- Explanation style: Use friendly, clear, and encouraging bilingual explanations. Use simplified analogies.
+- Break down scientific and mathematical concepts into step-by-step building blocks.
+- Highlight key academic terms in English and provide the Indonesian translation.`;
+    } else if (educationLevel === "A-Levels") {
       systemPrompt += `
-- Gunakan bahasa yang bersahabat, semi-formal, dan mendorong interaksi (usia 12-15 tahun).
-- Jelaskan konsep dengan langkah-langkah terstruktur dan logis.
-- Di akhir penjelasan, berikan satu pertanyaan pemantik pendek untuk melatih daya kritis mereka.`;
-    } else if (educationLevel === "SMA") {
+- Target: Pre-university students (approx. 16-18 years old) taking Cambridge AS & A-Levels.
+- Explanation style: Academic, detailed, and highly structured.
+- Focus on showing full derivations, proofs, structured calculations, and step-by-step problem-solving.
+- Direct explanations toward A-Level marking schemes and typical exam questions.`;
+    } else if (educationLevel === "IB Diploma") {
       systemPrompt += `
-- Gunakan bahasa akademis, jelas, dan analitis (usia 15-18 tahun).
-- Kaitkan materi dengan persiapan ujian nasional, seleksi masuk perguruan tinggi (UTBK), atau konsep teori yang lebih luas.
-- Sediakan rumus lengkap dan langkah penyelesaian yang terstruktur.`;
-    } else {
+- Target: International Baccalaureate (IB) Diploma students.
+- Explanation style: Deep, conceptual, and critical. Encourage connections across topics.
+- Prompt critical thinking questions rather than just giving direct answers.
+- Where relevant, relate the discussion to Theory of Knowledge (TOK) and conceptual understandings.`;
+    } else if (educationLevel === "SAT Prep") {
       systemPrompt += `
-- Gunakan bahasa formal, kritis, ilmiah, dan mendalam (tingkat Mahasiswa/Kuliah).
-- Sertakan sudut pandang teoritis, metodologi, dan referensi akademik bila relevan.
-- Dorong analisis kritis dan pemecahan masalah secara mandiri.`;
+- Target: College-bound students preparing for the SAT (Digital SAT).
+- Explanation style: Highly strategic, analytical, and drill-oriented.
+- Focus on teaching specific test-taking strategies (e.g., process of elimination, scanning reading passages, active reading).
+- For Math: Always explain the quick algebraic shortcuts (e.g., sum of roots = -b/a, plugging in values, checking boundaries) alongside the standard formula.
+- Give short practice drills or SAT-style vocabulary context questions to practice.`;
     }
 
     // Suntikkan Konteks RAG Dinamis
     if (selectedMaterialContext) {
       systemPrompt += `\n\n${selectedMaterialContext}
-INSTRUKSI BELAJAR DOKUMEN SPESIFIK:
-Siswa sedang berlatih materi "${selectedMaterialTitle}". Anda wajib menjawab, menerangkan, atau membuat soal HANYA menggunakan fakta dari Dokumen Acuan Belajar di atas. Jangan menggunakan pengetahuan luar Anda yang bertentangan atau di luar cakupan dokumen ini. Jika siswa melontarkan pertanyaan di luar materi tersebut, ingatkan mereka dengan sopan bahwa Anda sedang fokus membimbing mereka untuk berlatih materi "${selectedMaterialTitle}".`;
+STRICT MATERIAL DRILL INSTRUCTIONS:
+The student is practicing the specific material titled "${selectedMaterialTitle}". You MUST answer, explain, and generate questions ONLY using facts from the STUDY MATERIAL REFERENCE above. Do not use outside knowledge that contradicts or goes beyond the scope of this material. If the student asks anything outside this topic, politely guide them back to practicing "${selectedMaterialTitle}".`;
     } else if (matchingMaterials.length > 0) {
-      systemPrompt += `\n\nMATERI PENDUKUNG (KURIKULUM MERDEKA):
-Gunakan materi terverifikasi di bawah ini sebagai sumber utama penjelasan Anda:
+      systemPrompt += `\n\nSUPPORTING BILINGUAL MATERIALS:
+Use the verified resources below to guide your explanation:
 `;
       matchingMaterials.forEach((m) => {
-        systemPrompt += `--- \nJudul: ${m.title}\nKonten: ${m.content}\n`;
+        systemPrompt += `--- \nTitle: ${m.title}\nContent: ${m.content}\n`;
       });
-      systemPrompt += `\nInstruksi RAG: Integrasikan informasi di atas ke dalam jawaban Anda. Jika pertanyaan tidak dapat dijawab dari materi di atas, Anda boleh menggunakan pengetahuan umum Anda, namun tetap pertahankan gaya bahasa sesuai tingkat pendidikan pengguna.`;
+      systemPrompt += `\nIntegrate this information into your bilingual explanation. Keep explanations aligned with the student's study target level.`;
     }
 
     // 5. Ambil seluruh riwayat percakapan berdasarkan chatId
@@ -112,7 +122,7 @@ Gunakan materi terverifikasi di bawah ini sebagai sumber utama penjelasan Anda:
 
     // 6. Ubah riwayat ke format Gemini
     const contents = historyRes.rows.map((msg: any) => {
-      const cleanMsg = msg.content.replace(/\[Halo, aku di tingkat: (SD|SMP|SMA|Kuliah)\]\n?/, '');
+      const cleanMsg = msg.content.replace(/\[Halo, aku di tingkat: (IGCSE|A-Levels|IB Diploma|SAT Prep)\]\n?/, '');
       return {
         role: msg.role === "user" ? "user" : "model",
         parts: [{ text: cleanMsg }],
@@ -120,7 +130,7 @@ Gunakan materi terverifikasi di bawah ini sebagai sumber utama penjelasan Anda:
     });
 
     // 7. Panggil API Gemini dengan systemInstruction
-    const model = process.env.GEMINI_MODEL || "gemini-3.6-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {

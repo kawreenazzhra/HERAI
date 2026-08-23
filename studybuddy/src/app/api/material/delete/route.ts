@@ -26,9 +26,9 @@ export async function POST(req: Request) {
 
     const userId = parseInt(userIdCookie.value);
 
-    // Hapus materi hanya jika materi tersebut milik user yang bersangkutan
+    // Hapus materi hanya jika materi tersebut milik user yang bersangkutan atau materi umum (user_id IS NULL)
     const result = await db.query(
-      "DELETE FROM material WHERE id = $1 AND user_id = $2", 
+      "DELETE FROM material WHERE id = $1 AND (user_id = $2 OR user_id IS NULL)", 
       [id, userId]
     );
 

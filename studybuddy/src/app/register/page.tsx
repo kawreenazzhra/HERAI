@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Sparkles, Accessibility } from "lucide-react";
+import { Sparkles, Settings } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [educationLevel, setEducationLevel] = useState("SD"); // SD, SMP, SMA, Kuliah
+  const [educationLevel, setEducationLevel] = useState("IGCSE"); // IGCSE, A-Levels, IB Diploma, SAT Prep
   
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -78,7 +78,7 @@ export default function RegisterPage() {
     }
   };
 
-  const eduLevels = ["SD", "SMP", "SMA", "Kuliah"];
+  const eduLevels = ["IGCSE", "A-Levels", "IB Diploma", "SAT Prep"];
 
   return (
     <div className="min-h-screen w-full flex flex-col justify-center items-center p-6 bg-gradient-to-b from-[#FAF8FF] to-[#FAF8FF] dark:from-slate-950 dark:to-slate-900 overflow-y-auto">
@@ -263,11 +263,11 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Footer / Accessibility Help Link */}
+        {/* Footer / Onboarding Preferences Help Link */}
         <div className="flex justify-center items-center gap-1.5 text-sm text-[#434655] dark:text-slate-500 py-2">
-          <Accessibility className="w-4 h-4 text-[#434655] dark:text-slate-500" />
+          <Settings className="w-4 h-4 text-[#434655] dark:text-slate-500" />
           <Link href="/setup" className="font-bold hover:underline">
-            Pengaturan Aksesibilitas Onboarding
+            Pengaturan Gaya Belajar & Tutor
           </Link>
         </div>
       </div>
