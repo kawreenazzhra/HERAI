@@ -55,6 +55,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
 
   const recognitionRef = useRef<any>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const questionRef = useRef("");
 
   // Load daftar materi untuk dropdown kuis
   const loadMaterials = async () => {
@@ -190,6 +191,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
         if (mode === "mcq") {
           setMcqData(data);
           setQuestion(data.question);
+          questionRef.current = data.question;
           setQuizState("question");
           setMcqStatus("playing");
           
@@ -210,6 +212,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
           if (!isMuted) setTimeout(() => speakText(data.question), 600);
         } else {
           setQuestion(data.question);
+          questionRef.current = data.question;
           setQuizState("question");
           if (!isMuted) setTimeout(() => speakText(data.question), 600);
         }
@@ -327,7 +330,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
         body: JSON.stringify({
           action: "evaluate",
           educationLevel,
-          question,
+          question: questionRef.current,
           userAnswer: answerText,
           materialId: selectedMaterialId ? parseInt(selectedMaterialId) : null
         }),
