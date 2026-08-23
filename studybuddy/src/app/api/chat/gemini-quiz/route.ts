@@ -16,6 +16,21 @@ async function getVertexAccessToken(): Promise<string> {
   if (!tokenResponse.token) throw new Error("Failed to get Vertex AI access token");
   return tokenResponse.token;
 }
+import { GoogleAuth } from "google-auth-library";
+
+async function getVertexAccessToken(): Promise<string> {
+  const auth = new GoogleAuth({
+    credentials: {
+      client_email: process.env.GCP_CLIENT_EMAIL,
+      private_key: process.env.GCP_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+    },
+    scopes: ["https://www.googleapis.com/auth/cloud-platform"],
+  });
+  const client = await auth.getClient();
+  const tokenResponse = await client.getAccessToken();
+  if (!tokenResponse.token) throw new Error("Failed to get Vertex AI access token");
+  return tokenResponse.token;
+}
 
 export const maxDuration = 30;
 
@@ -23,6 +38,9 @@ export async function POST(req: Request) {
   try {
     const { action, educationLevel, topic, question, userAnswer, materialId, mode } = await req.json();
     const apiKey = process.env.GEMINI_API_KEY;
+    const apiKeyTunedModel = process.env.GEMINI_TUNED_MODEL_API_KEY;
+    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    const tunedModel = process.env.GEMINI_TUNED_MODEL || model;
     const apiKeyTunedModel = process.env.GEMINI_TUNED_MODEL_API_KEY;
     const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
     const tunedModel = process.env.GEMINI_TUNED_MODEL || model;
@@ -185,6 +203,7 @@ Guidelines:
       const response = await fetch(evaluateUrl, {
           method: "POST",
           headers: evaluateHeaders,
+          headers: evaluateHeaders,
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: {
@@ -217,6 +236,7 @@ Guidelines:
 
     return NextResponse.json({ error: "Action tidak dikenal" }, { status: 400 });
   } catch (error) {
+    console.error("Error in Gemini Quiz API:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
     console.error("Error in Gemini Quiz API:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
     return NextResponse.json(
       { error: "Terjadi kesalahan server saat memproses kuis." },

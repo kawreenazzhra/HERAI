@@ -331,6 +331,7 @@ export default function AudioQuiz({ educationLevel, currentTopic = "Pelajaran Um
           action: "evaluate",
           educationLevel,
           question: questionRef.current,
+          question: questionRef.current,
           userAnswer: answerText,
           materialId: selectedMaterialId ? parseInt(selectedMaterialId) : null
         }),
