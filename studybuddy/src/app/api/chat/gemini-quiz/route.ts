@@ -16,21 +16,6 @@ async function getVertexAccessToken(): Promise<string> {
   if (!tokenResponse.token) throw new Error("Failed to get Vertex AI access token");
   return tokenResponse.token;
 }
-import { GoogleAuth } from "google-auth-library";
-
-async function getVertexAccessToken(): Promise<string> {
-  const auth = new GoogleAuth({
-    credentials: {
-      client_email: process.env.GCP_CLIENT_EMAIL,
-      private_key: process.env.GCP_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-    },
-    scopes: ["https://www.googleapis.com/auth/cloud-platform"],
-  });
-  const client = await auth.getClient();
-  const tokenResponse = await client.getAccessToken();
-  if (!tokenResponse.token) throw new Error("Failed to get Vertex AI access token");
-  return tokenResponse.token;
-}
 
 export const maxDuration = 30;
 
@@ -38,9 +23,6 @@ export async function POST(req: Request) {
   try {
     const { action, educationLevel, topic, question, userAnswer, materialId, mode } = await req.json();
     const apiKey = process.env.GEMINI_API_KEY;
-    const apiKeyTunedModel = process.env.GEMINI_TUNED_MODEL_API_KEY;
-    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-    const tunedModel = process.env.GEMINI_TUNED_MODEL || model;
     const apiKeyTunedModel = process.env.GEMINI_TUNED_MODEL_API_KEY;
     const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
     const tunedModel = process.env.GEMINI_TUNED_MODEL || model;
@@ -86,7 +68,7 @@ Rules:
     "C) Option text...",
     "D) Option text..."
   ],
-  "answerKey": "A", // Must be A, B, C, or D
+  "answerKey": "A",
   "explanation": "Bilingual explanation (English and Indonesian) of why this is correct."
 }`;
 
@@ -104,9 +86,7 @@ Rules:
               systemInstruction: {
                 parts: [{ text: "You are a fun, gamified international quiz creator like Quizizz, providing bilingual SAT & Cambridge practice." }]
               },
-              generationConfig: {
-                responseMimeType: "application/json"
-              }
+              generationConfig: { responseMimeType: "application/json" }
             }),
           }
         );
@@ -114,18 +94,11 @@ Rules:
         const data = await response.json();
         const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
         try {
-          const parsed = JSON.parse(rawJson);
-          return NextResponse.json(parsed);
-        } catch (err) {
-          console.error("Failed to parse generated MCQ JSON:", rawJson, err);
+          return NextResponse.json(JSON.parse(rawJson));
+        } catch {
           return NextResponse.json({
             question: "Which of the following is Newton's Second Law formula?",
-            options: [
-              "A) F = ma",
-              "B) E = mc^2",
-              "C) v = u + at",
-              "D) PV = nRT"
-            ],
+            options: ["A) F = ma", "B) E = mc^2", "C) v = u + at", "D) PV = nRT"],
             answerKey: "A",
             explanation: "Newton's Second Law is represented by F = ma (Gaya sama dengan massa dikali percepatan)."
           });
@@ -157,7 +130,6 @@ Rules:
 
         const data = await response.json();
         const generatedQuestion = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "What is the formula to calculate the acceleration of an object given force and mass?";
-
         return NextResponse.json({ question: generatedQuestion });
       }
 
@@ -168,19 +140,19 @@ Quiz Question: "${question}"
 Student's Spoken Answer: "${userAnswer}"
 
 Guidelines:
-1. Be tolerant of minor Speech-to-Text typos (e.g. homophones or minor grammar errors caused by transcribing audio). Focus on conceptual correctness.
-2. The student may answer in English, Indonesian, or a mix of both (bilingually). Assess if their conceptual understanding is correct.
+1. Be tolerant of minor Speech-to-Text typos. Focus on conceptual correctness.
+2. The student may answer in English, Indonesian, or a mix of both. Assess if their conceptual understanding is correct.
 `;
 
       if (materialContext) {
         prompt += `\nMatch the student's answer with facts from this study reference:\n${materialContext}\n`;
       }
 
-      prompt += `\nReturn the evaluation strictly in JSON format as follows (no markdown blocks, just raw JSON):
+      prompt += `\nReturn the evaluation strictly in JSON format (no markdown blocks, just raw JSON):
 {
   "isCorrect": true or false,
   "score": score from 0 to 100,
-  "feedback": "Friendly feedback explaining the correct concept. The feedback must be in a bilingual format: use English for the formal concept definitions but explain or clarify in both English and Indonesian so the student can easily understand."
+  "feedback": "Friendly bilingual feedback (English + Indonesian) explaining the correct concept."
 }`;
 
       const isVertexModel = tunedModel.startsWith("projects/");
@@ -201,28 +173,23 @@ Guidelines:
       }
 
       const response = await fetch(evaluateUrl, {
-          method: "POST",
-          headers: evaluateHeaders,
-          headers: evaluateHeaders,
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: {
-              responseMimeType: "application/json"
-            }
-          }),
-        }
-      );
+        method: "POST",
+        headers: evaluateHeaders,
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        }),
+      });
 
       const responseText = await response.text();
       console.log("Gemini evaluate raw response:", response.status, responseText.slice(0, 500));
       if (!responseText || !response.ok) throw new Error(`Vertex AI error. Status: ${response.status}. Body: ${responseText.slice(0, 200)}`);
-      
+
       const data = JSON.parse(responseText);
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      
+
       try {
-        const evaluation = JSON.parse(rawText.trim());
-        return NextResponse.json(evaluation);
+        return NextResponse.json(JSON.parse(rawText.trim()));
       } catch (parseErr) {
         console.error("Failed to parse Gemini JSON output:", rawText, parseErr);
         const isCorrect = rawText.toLowerCase().includes("true") || rawText.toLowerCase().includes("benar");
@@ -236,7 +203,6 @@ Guidelines:
 
     return NextResponse.json({ error: "Action tidak dikenal" }, { status: 400 });
   } catch (error) {
-    console.error("Error in Gemini Quiz API:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
     console.error("Error in Gemini Quiz API:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
     return NextResponse.json(
       { error: "Terjadi kesalahan server saat memproses kuis." },
